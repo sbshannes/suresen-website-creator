@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "SureSen Website Builder",
+      "hasCanvas": false,
+      "bodyTextLen": 296,
+      "bodyTextHash": "e5f86b1f830d69f1c686f413c60abe7712c7fa3a3f9d256e69903934c8b1c6c6",
+      "bodyTextPrefix": "./Home ./Projects ./New Project ./Media Vault > | © 2026 SureSen",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "SureSen Website Builder",
+      "hasCanvas": false,
+      "bodyTextLen": 803,
+      "bodyTextHash": "e929f9593d1d0333f283cbd37e269b2cadbba44dc2230ac61e0fa3b3893fd46d",
+      "bodyTextPrefix": "SURESEN SURESEN WEBSITE BUILDER > | Create, preview, and export ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (109 -> 296 chars, hash mismatch)",
+    "mobile: body text changed (63 -> 803 chars, hash mismatch)"
+  ]
+}

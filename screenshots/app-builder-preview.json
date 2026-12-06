@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "SureSen Website Builder",
+      "hasCanvas": false,
+      "bodyTextLen": 109,
+      "bodyTextHash": "5ce8a4873b806f8f50a66e7ed55016ee9323173f87ef11eb817a728ac7eb9125",
+      "bodyTextPrefix": "./Home ./Projects ./New Project ./Media Vault > | © 2026 SureSen",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "SureSen Website Builder",
+      "hasCanvas": false,
+      "bodyTextLen": 63,
+      "bodyTextHash": "c8fd1dc23ebcf2e9d93d5cfc054dcaa8db2a2ca54cab0ea9e4226043fe730da9",
+      "bodyTextPrefix": "> | © 2026 SureSen Business Services · Internal Website Builder",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
