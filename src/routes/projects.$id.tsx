@@ -86,14 +86,14 @@ function Editor() {
     const current = draftRef.current;
     if (!current) return;
     if (records.length > 0 && !current.mediaLikenessConfirmed) {
-      toast.message("> media publication consent is still unchecked — confirm on ./POPIA before a live export");
+      toast.message("> media publication consent is still unchecked — confirm on the POPIA tab before a live export");
     }
     const design = resolveDesign(current);
     const logs = [
-      "> compiling design system…",
-      `> theme lock: ${design.themeName.toLowerCase()}`,
-      "> packing media assignments…",
-      "> writing index.html / style.css / script.js…",
+      "Compiling the design system…",
+      `Theme: ${design.themeName}`,
+      "Packing media…",
+      "Writing index.html, style.css and script.js…",
     ];
     setGenerating([]);
     for (let i = 0; i < logs.length; i++) {
@@ -120,7 +120,7 @@ function Editor() {
     };
     await persist(next);
     await wait(240);
-    setGenerating([...logs, "> preview ready."]);
+    setGenerating([...logs, "Preview ready."]);
     await wait(500);
     setGenerating(null);
     setTab("preview");
@@ -147,7 +147,7 @@ function Editor() {
     const current = draftRef.current;
     if (!current) return;
     if (records.length > 0 && !current.mediaLikenessConfirmed) {
-      toast.error("> confirm media publication consent on ./POPIA before exporting");
+      toast.error("> confirm media publication consent on the POPIA tab before exporting");
       setTab("popia");
       return;
     }
@@ -180,7 +180,7 @@ function Editor() {
   if (!draft) {
     return (
       <div className="panel p-10 text-center">
-        <p className="font-mono text-neon-cyan">./project_not_found</p>
+        <p className="text-lg font-semibold text-ink">Project not found</p>
         <Link to="/" className="btn-ghost mt-4 inline-flex">
           Back to dashboard
         </Link>
@@ -189,24 +189,24 @@ function Editor() {
   }
 
   const tabs: Array<{ id: Tab; label: string }> = [
-    { id: "setup", label: "./Setup" },
-    { id: "content", label: "./Content" },
-    { id: "vault", label: "./Vault" },
-    { id: "popia", label: "./POPIA" },
-    { id: "preview", label: "./Preview" },
-    { id: "feedback", label: "./Changes" },
-    { id: "history", label: "./History" },
+    { id: "setup", label: "Setup" },
+    { id: "content", label: "Content" },
+    { id: "vault", label: "Vault" },
+    { id: "popia", label: "POPIA" },
+    { id: "preview", label: "Preview" },
+    { id: "feedback", label: "Changes" },
+    { id: "history", label: "History" },
   ];
 
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <p className="font-mono text-xs tracking-widest text-muted uppercase">{draft.customerName}</p>
-          <h1 className="title-glow mt-1 text-2xl md:text-4xl">{draft.websiteTitle}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <p className="eyebrow mb-1">{draft.customerName}</p>
+          <h1 className="title-glow text-3xl md:text-5xl">{draft.websiteTitle}</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className={`status-tag status-${draft.status}`}>{STATUS_LABEL[draft.status]}</span>
-            <span className="font-mono text-xs text-muted">{draft.slug}.zip</span>
+            <span className="text-sm text-muted">{draft.slug}.zip</span>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -272,12 +272,15 @@ function Editor() {
       </div>
 
       {generating ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
-          <pre className="panel w-full max-w-lg p-6 font-mono text-sm text-neon-green">
-            {generating.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </pre>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-navy/50 p-4">
+          <div className="panel w-full max-w-lg p-8">
+            <p className="eyebrow">Generating</p>
+            <ul className="space-y-2 text-ink">
+              {generating.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : null}
     </div>
@@ -468,8 +471,8 @@ function ContentForm({
         onChange={(contactEndpoint) => patchContent({ contactEndpoint })}
       />
       {content.contactEndpoint.trim() ? (
-        <p className="rounded-md border border-neon-pink/40 bg-neon-pink/10 p-3 font-mono text-xs text-muted">
-          Cross-border operator: submissions leave this browser and may be stored outside South Africa. Disclose this on the ./POPIA tab (the generated notice already does).
+        <p className="mb-4 rounded-[14px] border border-amber/40 bg-[#fbefdc] p-3 text-sm text-ink">
+          Cross-border operator: submissions leave this browser and may be stored outside South Africa. Disclose this on the POPIA tab (the generated notice already does).
         </p>
       ) : null}
       <Text label="Footer" value={content.footerText} onChange={(footerText) => patchContent({ footerText })} />
@@ -499,7 +502,7 @@ function PopiaForm({
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted">
-        These fields are published on the customer site under <span className="font-mono text-neon-cyan">#privacy</span>. The
+        These fields are published on the customer site under <span className="font-semibold text-blue">#privacy</span>. The
         visitor cannot send the contact form until they tick consent.
       </p>
 
@@ -584,7 +587,7 @@ function PopiaForm({
           onChange={(e) => patch({ mediaLikenessConfirmed: e.target.checked })}
         />
         <span>
-          <span className="font-mono text-neon-cyan">Likeness / publication consent.</span> Media assigned to this site may
+          <span className="font-semibold text-navy">Likeness and publication consent.</span> Media assigned to this site may
           be published. Identifiable people have consented, or no identifiable people appear. ZIP export is blocked until
           this is ticked when the vault is not empty.
         </span>
@@ -637,7 +640,7 @@ function FeedbackForm({ draft, patch }: { draft: Project; patch: (p: Partial<Pro
       </button>
       <ul className="space-y-3">
         {draft.changeRequests.length === 0 ? (
-          <li className="font-mono text-sm text-muted">./no_requests</li>
+          <li className="text-sm text-muted">No change requests yet</li>
         ) : (
           draft.changeRequests.map((req) => (
             <li key={req.id} className="rounded-md border border-line bg-bg/40 p-3">
@@ -672,7 +675,7 @@ function HistoryPanel({ draft, patch }: { draft: Project; patch: (p: Partial<Pro
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-2 font-mono text-neon-cyan">./generation_history</h3>
+        <h3 className="mb-3 text-2xl">Generation history</h3>
         {draft.versions.length === 0 ? (
           <p className="text-sm text-muted">Generate a website to snapshot this version.</p>
         ) : (
@@ -704,7 +707,7 @@ function HistoryPanel({ draft, patch }: { draft: Project; patch: (p: Partial<Pro
         )}
       </div>
       <div>
-        <h3 className="mb-2 font-mono text-neon-cyan">./export_log</h3>
+        <h3 className="mb-3 text-2xl">Export log</h3>
         {draft.exportLog.length === 0 ? (
           <p className="text-sm text-muted">No ZIP downloads yet.</p>
         ) : (

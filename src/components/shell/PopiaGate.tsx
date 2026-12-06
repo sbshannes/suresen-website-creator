@@ -19,13 +19,13 @@ export function PopiaGate() {
   }
 
   return (
-    <div className="fixed inset-0 z-[90] grid place-items-end bg-black/70 p-4 md:place-items-center">
-      <div className="panel w-full max-w-lg p-6">
-        <p className="label">POPIA · processing acknowledgement</p>
-        <h2 className="mb-3 font-mono text-xl text-neon-cyan">./operator_duties</h2>
+    <div className="fixed inset-0 z-[90] grid place-items-end bg-navy/55 p-4 md:place-items-center">
+      <div className="panel w-full max-w-lg p-6 md:p-8">
+        <p className="eyebrow">POPIA</p>
+        <h2 className="mb-3 text-3xl">Operator duties</h2>
         <div className="mb-5 space-y-3 text-sm text-muted">
           <p>
-            {SURESEN_IO.party} is the responsible party. You are using this console as staff / an operator to produce a customer website.
+            {SURESEN_IO.party} is the responsible party. You are using this studio as staff to produce a customer website.
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Process customer and visitor information only to design, preview, export, and support that website.</li>
@@ -35,8 +35,8 @@ export function PopiaGate() {
           </ul>
           <p>
             Full notice:{" "}
-            <Link to="/privacy" className="text-neon-cyan" onClick={accept}>
-              ./Privacy
+            <Link to="/privacy" className="font-semibold text-blue" onClick={accept}>
+              Privacy notice
             </Link>
             . Information Officer: {SURESEN_IO.officer}, {SURESEN_IO.email}.
           </p>

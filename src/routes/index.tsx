@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Archive, Copy, Download, FolderOpen, Plus, Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Typewriter } from "@/components/shell/Typewriter";
 import { designThumbnail, resolveDesign } from "@/lib/design-engine";
 import { useAppStore } from "@/lib/store";
 import { STATUS_LABEL, type Project, type ProjectStatus } from "@/lib/types";
@@ -41,33 +40,27 @@ function Home() {
 
   return (
     <div>
-      <section className="mb-12 text-center">
-        <h1 className="title-glow mb-5 text-3xl md:text-5xl">SureSen Website Builder</h1>
-        <p className="mx-auto mb-4 min-h-12 max-w-3xl font-mono text-lg text-neon-cyan md:text-xl" style={{ textShadow: "0 0 10px rgba(0,240,255,0.5)" }}>
-          <span>{"> "}</span>
-          <Typewriter
-            phrases={[
-              "Internal Deployment Console",
-              "Customer one-pagers · ZIP export ready",
-              "Events & Specials media vault",
-              "POPIA notices, consent, and data-subject rights",
-              "Neon-infused digital infrastructure",
-            ]}
-          />
+      <section className="studio-hero mb-14">
+        <p className="eyebrow">Website builder · South Africa</p>
+        <h1 className="title-glow max-w-[14ch] text-4xl md:text-6xl">
+          One-page sites for <span className="accent">growing</span> businesses
+        </h1>
+        <p className="lead mt-5">
+          Create, preview and export a hosting-ready website for each customer. Fast, mobile-friendly, and ready to hand to any hosting account.
         </p>
-        <p className="mx-auto mb-8 max-w-2xl text-muted">
-          Create, preview, and export high-quality one-page customer websites for any hosting reseller account.
-        </p>
-        <Link to="/new" className="btn-neon">
-          <Plus className="size-4" /> New Project
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/new" className="btn-neon">
+            <Plus className="size-4" /> New project
+          </Link>
+          <Link to="/vault" className="btn-ghost">
+            Media vault
+          </Link>
+        </div>
       </section>
 
       <section id="projects">
         <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <h2 className="font-mono text-neon-cyan" style={{ textShadow: "0 0 8px rgba(0,240,255,0.6)" }}>
-            ./deployed_assets
-          </h2>
+          <h2 className="text-3xl">Your projects</h2>
           <div className="relative w-full md:w-80">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
             <input
@@ -94,8 +87,8 @@ function Home() {
 
         {visible.length === 0 ? (
           <div className="panel p-10 text-center">
-            <p className="mb-2 font-mono text-neon-cyan">./empty_set</p>
-            <p className="mb-5 text-muted">No projects match this filter. Spin up a customer site to begin.</p>
+            <p className="mb-2 text-lg font-semibold text-ink">Nothing in this view</p>
+            <p className="mb-5 text-muted">No projects match this filter. Start a customer site to begin.</p>
             <Link to="/new" className="btn-neon">
               Create first project
             </Link>
@@ -125,7 +118,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
     if (project.mediaLikenessConfirmed !== true) {
       const media = await loadProjectMedia(project.id);
       if (media.length > 0) {
-        toast.error("> confirm media publication consent on ./POPIA before exporting");
+        toast.error("Confirm media publication consent on the POPIA tab before exporting");
         void navigate({ to: "/projects/$id", params: { id: project.id } });
         return;
       }
@@ -179,17 +172,23 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       className="panel stagger-in overflow-hidden"
       style={{ animationDelay: `${delay}ms` }}
     >
-      <div className="relative h-36 overflow-hidden bg-bg">
-        <img src={thumb} alt="" className="h-full w-full object-cover" />
-        <div className="absolute top-3 right-3 flex gap-2">
+      <div className="browser-mini">
+        <div className="dots">
+          <i />
+          <i />
+          <i />
+          <span className="url">{project.slug}</span>
+        </div>
+        <img src={thumb} alt="" className="h-36 w-full object-cover" />
+      </div>
+      <div className="p-5">
+        <div className="mb-3 flex flex-wrap gap-2">
           <span className={`status-tag status-${project.status}`}>{STATUS_LABEL[project.status]}</span>
           {project.sample ? <span className="status-tag">Sample</span> : null}
         </div>
-      </div>
-      <div className="p-5">
-        <p className="font-mono text-xs tracking-widest text-muted uppercase">{project.customerName}</p>
-        <h3 className="mt-1 text-xl font-semibold">{project.websiteTitle}</h3>
-        <p className="mt-2 font-mono text-xs text-muted">updated {formatWhen(project.updatedAt)}</p>
+        <p className="eyebrow mb-1">{project.customerName}</p>
+        <h3 className="text-2xl">{project.websiteTitle}</h3>
+        <p className="mt-2 text-sm text-muted">Updated {formatWhen(project.updatedAt)}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link to="/projects/$id" params={{ id: project.id }} className="btn-ghost text-sm">
             <FolderOpen className="size-4" /> Open

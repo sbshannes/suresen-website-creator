@@ -4,12 +4,12 @@ import { TriangleAlert } from "lucide-react";
 export function AppErrorComponent({ error }: ErrorComponentProps) {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-bg px-6 text-center text-fg">
-      <span className="text-neon-pink" aria-hidden="true">
-        <TriangleAlert className="size-10" strokeWidth={2} />
+      <span className="text-amber-dark" aria-hidden="true">
+        <TriangleAlert className="size-10" strokeWidth={1.75} />
       </span>
-      <h1 className="font-mono text-lg font-semibold text-neon-cyan">./runtime_fault</h1>
+      <h1 className="text-3xl">Something went wrong</h1>
       <p className="max-w-md text-sm break-words text-muted">
-        {error.message || "An unexpected error occurred. Try reloading the page."}
+        {(error instanceof Error ? error.message : "") || "An unexpected error occurred. Try reloading the page."}
       </p>
     </main>
   );

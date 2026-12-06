@@ -140,8 +140,8 @@ export function MediaPanel({
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
       >
-        <Upload className="mb-2 size-6 text-neon-cyan" />
-        <p className="font-mono text-sm text-neon-cyan">Drop photos & videos — or browse</p>
+        <Upload className="mb-2 size-6 text-navy" />
+        <p className="text-sm font-semibold text-ink">Drop photos and videos, or browse</p>
         <p className="mt-1 text-xs text-muted">Images are compressed to 1920px. Videos stored as-is (max 40MB).</p>
         <button type="button" className="btn-ghost mt-4" onClick={() => inputRef.current?.click()}>
           Browse files
@@ -182,7 +182,7 @@ export function MediaPanel({
               </option>
             ))}
           </select>
-          <ul className="mb-4 font-mono text-xs text-muted">
+          <ul className="mb-4 text-xs text-muted">
             {pending.map((f) => (
               <li key={f.name}>
                 {f.name} · {formatBytes(f.size)}
@@ -225,13 +225,13 @@ export function MediaPanel({
       ) : null}
 
       {records.length > 0 && !likenessConfirmed ? (
-        <p className="mb-4 rounded-md border border-neon-pink/40 bg-neon-pink/10 p-3 font-mono text-xs text-neon-pink">
-          Publication consent is not confirmed for this project. Confirm on the ./POPIA tab before exporting.
+        <p className="mb-4 rounded-[14px] border border-amber/40 bg-[#fbefdc] p-3 text-sm text-ink">
+          Publication consent is not confirmed for this project. Confirm it on the POPIA tab before exporting.
         </p>
       ) : null}
 
       {records.length === 0 ? (
-        <p className="font-mono text-sm text-muted">./vault_empty — drop media to classify as Event or Special.</p>
+        <p className="text-sm text-muted">The vault is empty. Drop media and classify it as Event or Special.</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {records
@@ -252,13 +252,13 @@ export function MediaPanel({
                   ) : record.type === "image" ? (
                     <BlobImg blob={record.blob} />
                   ) : (
-                    <div className="grid h-full place-items-center font-mono text-xs text-muted">video</div>
+                    <div className="grid h-full place-items-center text-xs text-muted">video</div>
                   )}
                   <span className="status-tag absolute top-2 left-2">{record.kind}</span>
                   <GripVertical className="absolute top-2 right-2 size-4 text-fg/80" />
                 </div>
                 <div className="space-y-2 p-3">
-                  <p className="truncate font-mono text-xs text-muted">{record.name}</p>
+                  <p className="truncate text-xs text-muted">{record.name}</p>
                   <select
                     className="field py-2 text-sm"
                     value={record.kind}

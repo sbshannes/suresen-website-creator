@@ -81,8 +81,9 @@ function NewProject() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="title-glow mb-2 text-3xl md:text-4xl">./new_project</h1>
-      <p className="mb-8 text-muted">Stand up a customer site. The look-and-feel brief drives a unique layout, type, and palette.</p>
+      <p className="eyebrow">New customer site</p>
+      <h1 className="title-glow mb-3 text-4xl md:text-5xl">Start a project</h1>
+      <p className="lead mb-8">The look-and-feel brief drives a unique layout, type and palette for this customer.</p>
 
       <form className="panel space-y-5 p-6 md:p-8" onSubmit={(e) => void onSubmit(e)}>
         <Field label="Customer name" hint="legal / trading name">

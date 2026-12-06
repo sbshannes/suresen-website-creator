@@ -48,16 +48,16 @@ export function PreviewFrame({
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-neon-cyan">./live_preview</p>
+        <p className="text-sm font-semibold text-ink">Live preview</p>
         <div className="flex gap-1">
           <DeviceBtn icon={Monitor} active={device === "desktop"} onClick={() => setDevice("desktop")} label="Desktop" />
           <DeviceBtn icon={Tablet} active={device === "tablet"} onClick={() => setDevice("tablet")} label="Tablet" />
           <DeviceBtn icon={Smartphone} active={device === "mobile"} onClick={() => setDevice("mobile")} label="Mobile" />
         </div>
       </div>
-      <div className="min-h-[420px] flex-1 overflow-auto rounded-md border border-line bg-[#04010d] p-2 md:p-4">
+      <div className="min-h-[420px] flex-1 overflow-auto rounded-[14px] border border-line bg-bg-alt p-3 md:p-4">
         <div
-          className="mx-auto h-full overflow-hidden rounded-sm border border-line bg-white shadow-[0_0_40px_rgba(0,240,255,0.08)]"
+          className="mx-auto h-full overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_24px_48px_rgba(15,39,68,0.12)]"
           style={{ width: device === "desktop" ? "100%" : Math.min(width, 1200), maxWidth: "100%", minHeight: 520 }}
         >
           <iframe
